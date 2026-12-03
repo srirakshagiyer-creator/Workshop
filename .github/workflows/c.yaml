@@ -23,10 +23,10 @@ jobs:
       - name: Run tests
         run: echo "Running test suite for Python 3.12"
 
-  #deploy:
-    #needs: build_test
-    #if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    #runs-on: ubuntu-latest
-    #steps:
-      #- name: Deploy application
-        #run: echo "Deploying application"
+  deploy:
+    needs: build_test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy application
+        run: echo "Deploying application ${{github.sha}}"
